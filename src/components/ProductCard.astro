@@ -1,0 +1,201 @@
+---
+import type { ProductoYoRHa } from '../data/productos';
+
+interface Props {
+  pc: ProductoYoRHa;
+}
+
+const { pc } = Astro.props;
+---
+
+<article class="pc-card">
+  <!-- Cabecera de telemetría -->
+  <div class="card-top">
+    <span class="unit-code">{pc.codigoUnidad}</span>
+    <span class="badge">{pc.categoria}</span>
+  </div>
+
+  <!-- Visor de Imagen con marco HUD -->
+  <div class="image-viewport">
+    <img 
+      src={pc.imagen} 
+      alt={pc.nombre} 
+      loading="lazy"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22 viewBox=%220 0 600 360%22><rect width=%22600%22 height=%22360%22 fill=%22%23181818%22/><rect x=%2220%22 y=%2220%22 width=%22560%22 height=%22320%22 fill=%22none%22 stroke=%22%23d4c7a3%22 stroke-opacity=%220.4%22 stroke-dasharray=%228 4%22/><text x=%22300%22 y=%22175%22 fill=%22%23d4c7a3%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>[ VISOR DE HARDWARE // SIN SEÑAL ]</text><text x=%22300%22 y=%22205%22 fill=%22%23a3a39e%22 font-family=%22monospace%22 font-size=%2213%22 text-anchor=%22middle%22>Sube tu foto en public/images/</text></svg>';"
+    />
+    <span class="fps-tag">⚡ {pc.rendimientoFPS}</span>
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+  </div>
+  
+  <!-- Especificaciones técnicas -->
+  <div class="card-body">
+    <div class="gama-label">{pc.gama}</div>
+    <h3>{pc.nombre}</h3>
+    <ul class="specs">
+      <li><span>CPU //</span> {pc.cpu}</li>
+      <li><span>GPU //</span> {pc.gpu}</li>
+      <li><span>RAM //</span> {pc.ram}</li>
+      <li><span>SSD //</span> {pc.almacenamiento}</li>
+    </ul>
+  </div>
+
+  <!-- Precio y botón -->
+  <div class="card-footer">
+    <div class="price-box">
+      <small>VALOR UNIDAD</small>
+      <span class="price">${pc.precio} <small>USD</small></span>
+    </div>
+    <a href={`mailto:ventas@yorharigs.com?subject=Despliegue%20${pc.nombre}`} class="btn-yorha">
+      ADQUIRIR »
+    </a>
+  </div>
+</article>
+
+<style>
+  .pc-card {
+    background: var(--nier-card-bg);
+    border: 1px solid var(--nier-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pc-card:hover {
+    border-color: var(--nier-accent);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 199, 163, 0.15);
+  }
+
+  .card-top {
+    background: rgba(212, 199, 163, 0.08);
+    padding: 0.55rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--nier-border);
+    font-size: 0.78rem;
+  }
+
+  .unit-code {
+    color: var(--nier-accent);
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .badge {
+    border: 1px solid var(--nier-accent);
+    padding: 0.1rem 0.45rem;
+    font-size: 0.7rem;
+    color: var(--text-main);
+  }
+
+  /* Estilos del contenedor de imagen */
+  .image-viewport {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    background: #0c0c0c;
+    overflow: hidden;
+    border-bottom: 1px solid var(--nier-border);
+  }
+
+  .image-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: contrast(108%);
+  }
+
+  .pc-card:hover .image-viewport img {
+    transform: scale(1.06);
+  }
+
+  .fps-tag {
+    position: absolute;
+    bottom: 0.6rem;
+    right: 0.6rem;
+    background: rgba(17, 17, 17, 0.9);
+    border: 1px solid var(--nier-accent);
+    color: var(--nier-accent);
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    font-weight: bold;
+  }
+
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--nier-accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  .card-body {
+    padding: 1.25rem;
+  }
+
+  .gama-label {
+    font-size: 0.72rem;
+    color: var(--nier-accent);
+    letter-spacing: 1.5px;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-body h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    border-left: 4px solid var(--nier-accent);
+    padding-left: 0.65rem;
+    color: var(--text-main);
+  }
+
+  .specs {
+    list-style: none;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .specs li {
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--nier-border);
+    padding-bottom: 0.3rem;
+  }
+
+  .specs li span {
+    color: var(--nier-accent);
+    font-weight: bold;
+    margin-right: 0.35rem;
+  }
+
+  .card-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--nier-border);
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .price-box small {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--nier-accent);
+  }
+
+  .price small {
+    display: inline;
+    font-size: 0.75rem;
+  }
+</style>

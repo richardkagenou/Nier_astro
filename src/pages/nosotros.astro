@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Nosotros y Garantía">
+  <section class="info-box">
+    <h1>// PROTOCOLO DE ENSAMBLAJE Y GARANTÍA</h1>
+    <p>
+      En <strong>YORHA_RIGS</strong> cada computadora pasa por 24 horas de pruebas de estrés sintético (OCCT y FurMark) antes de ser despachada.
+    </p>
+    
+    <div id="garantia" class="bloque">
+      <h2>[01] GARANTÍA DIRECTA DE 3 AÑOS</h2>
+      <p>Cobertura completa en piezas y mano de obra. Reemplazo inmediato ante fallos de fábrica sin trámites burocráticos.</p>
+    </div>
+
+    <div id="envios" class="bloque">
+      <h2>[02] ENVÍOS BLINDADOS A NIVEL NACIONAL</h2>
+      <p>Utilizamos espuma expansiva interna Instapak para proteger la tarjeta gráfica y el disipador durante el transporte.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .info-box {
+    background: var(--nier-card-bg);
+    border: 1px solid var(--nier-border);
+    padding: 2rem;
+  }
+  h1 {
+    color: var(--nier-accent);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--nier-border);
+    padding-bottom: 0.5rem;
+  }
+  .bloque {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--nier-accent);
+  }
+  .bloque h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .bloque p {
+    color: var(--text-muted);
+  }
+</style>

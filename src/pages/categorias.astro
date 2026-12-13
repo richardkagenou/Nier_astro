@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { catalogoPCs } from '../data/productos';
+---
+
+<Layout title="Categorías por Clase">
+  <section class="container page-section">
+    <div class="header-box">
+      <p class="tag">// CLASIFICACIÓN TÁCTICA DE HARDWARE</p>
+      <h1>CATEGORÍAS DE COMBATE</h1>
+    </div>
+
+    <!-- Botones de filtro interactivo -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="ALL">[ TODAS LAS UNIDADES ]</button>
+      <button class="filter-btn" data-filter="BATTLER">CLASE B // BATTLER</button>
+      <button class="filter-btn" data-filter="SCANNER">CLASE S // SCANNER</button>
+      <button class="filter-btn" data-filter="ATTACKER">CLASE A // ATTACKER</button>
+    </div>
+
+    <div class="grid-productos" id="cards-container">
+      {catalogoPCs.map((pc) => (
+        <div class="card-wrapper" data-gama={pc.gama}>
+          <ProductCard pc={pc} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card-wrapper');
+
+  function aplicarFiltro(filtro: string) {
+    buttons.forEach(b => b.classList.remove('active'));
+    const activeBtn = Array.from(buttons).find(b => b.getAttribute('data-filter') === filtro);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    cards.forEach((card) => {
+      const el = card as HTMLElement;
+      const gama = el.getAttribute('data-gama') || '';
+      if (filtro === 'ALL' || gama.includes(filtro)) {
+        el.style.display = 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  // Leer si viene filtro desde el menú desplegable (?clase=battler)
+  const params = new URLSearchParams(window.location.search);
+  const claseParam = params.get('clase');
+  if (claseParam) {
+    aplicarFiltro(claseParam.toUpperCase());
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filtro = btn.getAttribute('data-filter') || 'ALL';
+      aplicarFiltro(filtro);
+    });
+  });
+</script>
+
+<style>
+  .page-section { padding: 3rem 1.5rem; }
+  .header-box {
+    border-left: 5px solid var(--nier-accent);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tag { color: var(--nier-accent); font-size: 0.85rem; }
+  h1 { font-size: 2rem; letter-spacing: 2px; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    background: var(--nier-card-bg);
+    border: 1px solid var(--nier-border);
+    color: var(--text-muted);
+    padding: 0.6rem 1.1rem;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--nier-accent);
+    color: var(--nier-bg);
+    border-color: var(--nier-accent);
+  }
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.75rem;
+  }
+</style>

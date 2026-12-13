@@ -1,11 +1,71 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import VideoHero from '../components/VideoHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { catalogoPCs } from '../data/productos';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Sistemas Prearmados y Hardware">
+  <!-- Video de fondo a pantalla completa -->
+  <VideoHero videoSrc="/video/fondo.mp4" />
+
+  <!-- Sección del catálogo de 6 unidades -->
+  <section id="catalogo" class="container catalogo-section">
+    <div class="section-header">
+      <div>
+        <p class="tag">// BASE DE DATOS DE EQUIPAMIENTO</p>
+        <h2>UNIDADES DISPONIBLES PARA DESPLIEGUE [06]</h2>
+      </div>
+      <span class="sys-code">FILTER: ALL_CLASSES</span>
+    </div>
+
+    <div class="grid-productos">
+      {catalogoPCs.map((pc) => (
+        <ProductCard pc={pc} />
+      ))}
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .catalogo-section {
+    padding-bottom: 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 2px solid var(--nier-accent);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .tag {
+    color: var(--nier-accent);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.3rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
+  }
+
+  .sys-code {
+    background: var(--nier-accent);
+    color: var(--nier-bg);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.75rem;
+  }
+</style>

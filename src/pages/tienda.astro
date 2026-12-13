@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { catalogoPCs } from '../data/productos';
+---
+
+<Layout title="Tienda Oficial">
+  <section class="container page-section">
+    <div class="header-box">
+      <p class="tag">// ARSENAL COMPLETO YORHA</p>
+      <h1>TIENDA DE UNIDADES PREARMADAS</h1>
+    </div>
+
+    <div class="grid-productos">
+      {catalogoPCs.map((pc) => (
+        <div id={pc.id}>
+          <ProductCard pc={pc} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-section { padding: 3rem 1.5rem; }
+  .header-box {
+    border-left: 5px solid var(--nier-accent);
+    padding-left: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .tag { color: var(--nier-accent); font-size: 0.85rem; }
+  h1 { font-size: 2rem; letter-spacing: 2px; }
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.75rem;
+  }
+</style>
