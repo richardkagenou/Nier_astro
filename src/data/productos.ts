@@ -91,7 +91,7 @@ export const catalogoPCs: ProductoYoRHa[] = [
     categoria: 'PC PREARMADA',
     gama: 'CLASE B (BATTLER)',
     precio: 840,
-    cpu: 'AMD Ryzen 5 5600X',
+    cpu: 'AMD Ryzen 5 2300X',
     gpu: 'AMD Radeon RX 7600 8GB',
     ram: '16GB DDR4 3600MHz',
     almacenamiento: '1TB NVMe M.2',
